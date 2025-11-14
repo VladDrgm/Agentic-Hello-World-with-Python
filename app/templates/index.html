@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game - Agentic Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Number Guessing Game</h1>
+            <p class="subtitle">Guess the number between {{ game_state.min_number }} and {{ game_state.max_number }}</p>
+        </header>
+
+        <div class="game-area">
+            {% if game_state.is_won %}
+            <div class="victory-screen" id="victoryScreen">
+                <div class="victory-content">
+                    <h2>🎉 Congratulations!</h2>
+                    <p class="victory-message">You guessed the number in <strong>{{ game_state.attempts }}</strong> attempts!</p>
+                    <div class="score-display" id="scoreDisplay"></div>
+                    <a href="{{ url_for('new_game') }}" class="btn btn-primary">Play Again</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="game-panel">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Attempts:</span>
+                        <span class="stat-value" id="attempts">{{ game_state.attempts }}</span>
+                    </div>
+                </div>
+
+                <div class="guess-section">
+                    <form id="guessForm">
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                id="guessInput" 
+                                name="guess" 
+                                min="{{ game_state.min_number }}" 
+                                max="{{ game_state.max_number }}" 
+                                placeholder="Enter your guess..."
+                                required
+                                autofocus
+                            >
+                            <button type="submit" class="btn btn-primary">Guess</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="feedback" class="feedback"></div>
+                
+                <div class="hint-container" id="hintContainer"></div>
+
+                {% if game_state.guesses %}
+                <div class="guesses-history">
+                    <h3>Previous Guesses:</h3>
+                    <div class="guesses-list" id="guessesList">
+                        {% for guess in game_state.guesses %}
+                        <span class="guess-badge">{{ guess }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('new_game') }}" class="btn btn-secondary">New Game</a>
+        </div>
+
+        <footer>
+            <p>Made with Flask and Python | Agentic Hello World</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
