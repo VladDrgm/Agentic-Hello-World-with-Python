@@ -6,7 +6,9 @@ import os
 from app.game import NumberGuessingGame
 
 
-app = Flask(__name__)
+app = Flask(__name__, 
+            template_folder='app/templates',
+            static_folder='app/static')
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
 
 
@@ -83,4 +85,9 @@ def stats():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    print("=" * 60)
+    print("🎮 Number Guessing Game Server Starting...")
+    print("=" * 60)
+    print("\n📍 Open your browser and visit: http://localhost:8080")
+    print("🛑 Press Ctrl+C to stop the server\n")
+    app.run(debug=True, host='0.0.0.0', port=8080)

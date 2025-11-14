@@ -49,7 +49,7 @@ pip install Flask==3.0.0 Werkzeug==3.0.1
 
 1. Start the Flask development server:
 ```bash
-python app.py
+python main.py
 ```
 
 2. Open your web browser and navigate to:
